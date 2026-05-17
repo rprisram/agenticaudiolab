@@ -1,0 +1,49 @@
+steps:
+  # Step 1: Build monolithic Docker image (Frontend + Backend)
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - build
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/podcast-repo/adk-monolith:$_SHORT_SHA
+      - -f
+      - Dockerfile
+      - .
+    id: 'build-monolith'
+
+  # Step 2: Push image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - push
+      - us-central1-docker.pkg.dev/$PROJECT_ID/podcast-repo/adk-monolith:$_SHORT_SHA
+    id: 'push-monolith'
+    waitFor: ['build-monolith']
+
+  # Step 3: Deploy monolith to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - agentic-audio-app
+      - --image=us-central1-docker.pkg.dev/$PROJECT_ID/podcast-repo/adk-monolith:$_SHORT_SHA
+      - --region=us-central1
+      - --platform=managed
+      - --allow-unauthenticated   # public Next.js frontend
+      - --min-instances=0
+      - --max-instances=10
+      - --memory=2Gi
+      - --cpu=2
+      - --timeout=900               # 15 min — TTS synthesis can be long
+      - --set-secrets=MCP_API_KEY=MCP_API_KEY:latest,MCP_TUNNEL_URL=MCP_TUNNEL_URL:latest,VERTEX_PROJECT=VERTEX_PROJECT:latest,VERTEX_DATASTORE_ID=VERTEX_DATASTORE_ID:latest,GCS_BUCKET=GCS_BUCKET:latest
+      - --set-env-vars=GOOGLE_GENAI_USE_VERTEXAI=true,MODEL_NAME=gemini-2.5-flash,VERTEX_LOCATION=us
+    id: 'deploy-monolith'
+    waitFor: ['push-monolith']
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/podcast-repo/adk-monolith:$_SHORT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _SHORT_SHA: 'latest'

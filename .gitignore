@@ -1,0 +1,52 @@
+# ── Core Environment Secrets ────────────────────────────────────────────────
+.env
+.env.*
+**/.env.example
+
+# ── Python Virtual Environments & Dependencies ──────────────────────────────
+.venv/
+**/venv/
+**/env/
+*.egg-info/
+dist/
+build/
+
+# ── Python Caching & Compiler Files ─────────────────────────────────────────
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ── Node / Frontend Dependencies & Builds ──────────────────────────────────
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+
+# ── Audio Synthesis Outputs & Temp Files ───────────────────────────────────
+audio_io/
+**/audio_io/
+*.wav
+*.mp3
+
+# ── Logging Files ──────────────────────────────────────────────────────────
+*.log
+.log
+
+# ── OS & Local IDE Metadata ─────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+
+# ── Google ADK Local Runtime & Telemetry ────────────────────────────────────
+.traces/
+**/.adk/
+
+# ── Local Developer Reference Logs & Documentation ─────────────────────────
+/.myRef/

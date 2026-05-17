@@ -1,0 +1,12 @@
+mcp>=1.5.0
+pydub>=0.25.1
+audioop-lts>=0.2.1; python_version >= '3.13'   # audioop removed from stdlib in 3.13 (PEP 594)
+git+https://github.com/Blaizzy/mlx-audio.git
+torch>=2.0.0
+soundfile>=0.12.1
+starlette>=0.27.0
+python-dotenv>=1.0.1
+google-cloud-storage>=2.16.0   # GCS upload + V4 signed URL for Cloud Run audio serving
+google-auth>=2.29.0            # service account credentials for signed URL signing
+misaki[en]
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
